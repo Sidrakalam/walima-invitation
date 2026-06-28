@@ -16,6 +16,118 @@ body {
     overflow-x:hidden;
 }
 
+/* Welcome Screen */
+
+#welcomeScreen{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:linear-gradient(135deg,#fff8ef,#f4ecd8);
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+
+z-index:99999;
+
+transition:1s;
+transition:opacity 1s ease;
+}
+
+.welcome-content{
+
+text-align:center;
+
+animation:fadeIn 2s;
+
+padding:30px;
+
+}
+
+.arabic{
+
+font-size:40px;
+
+color:#b38b2e;
+
+margin-bottom:20px;
+
+}
+
+.welcome-content h1{
+
+font-size:48px;
+
+color:#7a5620;
+
+margin:10px;
+
+}
+
+.welcome-content p{
+
+font-size:18px;
+
+color:#666;
+
+margin-bottom:35px;
+
+}
+
+#enterBtn{
+
+padding:18px 45px;
+
+font-size:18px;
+
+border:none;
+
+border-radius:50px;
+
+cursor:pointer;
+
+background:linear-gradient(135deg,#d4af37,#f5d56c);
+
+color:#3d2b00;
+
+font-weight:bold;
+
+box-shadow:0 15px 35px rgba(212,175,55,.45);
+
+transition:.4s;
+
+}
+
+#enterBtn:hover{
+
+transform:scale(1.08);
+
+}
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
 /* Floating petals */
 .petal {
     position:fixed;
@@ -65,26 +177,85 @@ h1 {
     border-radius:15px;
 }
 
-/* Buttons */
-.btn {
-    display:inline-block;
-    margin:8px;
-    padding:12px 18px;
-    border-radius:30px;
-    text-decoration:none;
+.button-group{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin:35px 0;
+}
+
+.btn{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:230px;
+    height:60px;
+
+    background:linear-gradient(135deg,#fffaf2,#f6ead2);
+    color:#8d6b2f;
+
+    font-family:'Playfair Display',serif;
+    font-size:17px;
     font-weight:600;
-    font-size:14px;
+
+    text-decoration:none;
+
+    border:2px solid #d4af37;
+    border-radius:50px;
+
+    box-shadow:
+    0 8px 25px rgba(212,175,55,.25),
+    inset 0 2px 6px rgba(255,255,255,.8);
+
+    transition:.45s;
+    overflow:hidden;
 }
 
-.btn-gold {
-    background:#b89b5e;
-    color:white;
+.btn::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+left:-120%;
+
+width:60%;
+height:100%;
+
+background:linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.9),
+transparent);
+
+transform:skewX(-25deg);
+
+transition:.8s;
+
 }
 
-.btn-green {
-    background:#2f3b2f;
-    color:white;
+.btn:hover{
+
+background:linear-gradient(135deg,#f9edd2,#e8c97a);
+
+color:#5c4313;
+
+transform:translateY(-5px);
+
+box-shadow:
+0 18px 35px rgba(212,175,55,.45);
+
 }
+
+.btn:hover::before{
+
+left:160%;
+
+}
+
 
 /* Footer */
 .footer {
@@ -161,12 +332,103 @@ h1 {
         left:150%;
     }
 }
+/* Top Invitation Heading */
+
+.invitation-top{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.invitation-tag{
+    color:#b08a43;
+    letter-spacing:4px;
+    font-size:13px;
+    text-transform:uppercase;
+    font-weight:600;
+}
+
+.invitation-title{
+    font-family:'Playfair Display',serif;
+    font-size:42px;
+    color:#b13a4a;
+    margin:10px 0;
+    font-style:italic;
+}
+
+.invitation-desc{
+    max-width:650px;
+    margin:auto;
+    color:#6d6d6d;
+    line-height:1.9;
+    font-size:16px;
+}
+
+/* Bismillah */
+
+.bismillah{
+    font-size:52px;
+    color:#b08a43;
+    margin:25px 0 15px;
+    text-shadow:0 2px 12px rgba(176,138,67,.35);
+    animation:glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 5px rgba(176,138,67,.2);
+}
+to{
+text-shadow:0 0 20px rgba(176,138,67,.7);
+}
+}
+
+.blessing{
+    font-size:20px;
+    font-family:'Playfair Display',serif;
+    color:#444;
+    margin-bottom:10px;
+}
+
+.invite-text{
+    max-width:650px;
+    margin:auto;
+    line-height:1.9;
+    color:#666;
+    font-size:16px;
+}
 
 
 </style>
 </head>
 
 <body>
+    <div id="welcomeScreen">
+
+    <div class="welcome-content">
+
+        <div class="arabic">
+            بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+        </div>
+
+        <h1>Walima Reception</h1>
+
+        <p>
+            We warmly welcome you to celebrate our special day.
+        </p>
+
+        <button id="enterBtn">
+            ✨ Tap to Enter ✨
+        </button>
+
+    </div>
+
+</div>
+
+<audio id="music" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
 
 <!-- Floating petals -->
 <script>
@@ -180,74 +442,90 @@ for(let i=0;i<25;i++){
 </script>
 
 
-<!-- Music -->
-<audio id="music" loop>
-    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b7b2.mp3?filename=sweet-ambient-110622.mp3">
-</audio>
-
-<button id="musicBtn">🎵</button>
-
 <script>
+const enter = document.getElementById("enterBtn");
+const welcome = document.getElementById("welcomeScreen");
 const music = document.getElementById("music");
-const btn = document.getElementById("musicBtn");
 
-btn.addEventListener("click", async () => {
-    try {
-        if (music.paused) {
-            await music.play();
-            btn.innerHTML = "🔇";
-        } else {
-            music.pause();
-            btn.innerHTML = "🎵";
-        }
-    } catch (err) {
-        console.error("Music Error:", err);
+enter.addEventListener("click", function () {
+
+    if (music) {
+        music.play().catch(err => console.log(err));
     }
+
+    welcome.style.opacity = "0";
+    welcome.style.visibility = "hidden";
+    welcome.style.pointerEvents = "none";
+
 });
 </script>
 
-
-
 <div class="card">
+<div class="invitation-top">
 
-<div class="image-box">
-    <img src="image.jpeg" class="hero-img" alt="Walima Invitation">
+    <div class="invitation-tag">
+        Reception Invitation
+    </div>
+
+    <div class="invitation-title">
+        Celebrate with us at the Reception
+    </div>
+
+    <div class="invitation-desc">
+        Stay with us for an evening filled with warmth, togetherness,
+        and the happiness of sharing this beautiful celebration with
+        our beloved family and friends.
+    </div>
+
+    <div class="bismillah">
+        بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+    </div>
+
+    <div class="blessing">
+        With the Blessings of Allah (SWT)
+    </div>
+
+    <div class="invite-text">
+        We cordially invite you to join us in celebrating the joyous
+        Walima Reception of
+    </div>
+
 </div>
 
 
-
-
-    <div class="small">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
-
-    <div class="small" style="margin-top:10px;">
-        With the blessings of Allah (SWT), we invite you to the Walima Reception
-    </div>
-
-    <h1>Zubair <span class="gold">❤️</span> Fauzia</h1>
-
-    <div class="small" style="font-style:italic;">
-        “May Allah bless this union with love, mercy, barakah, and everlasting happiness. Ameen.”
-    </div>
+    <div class="image-box">
+    <img src="image.png" class="hero-img" alt="Walima Invitation">
+</div>
 
     <div class="section">
 
-<a class="btn btn-green"
-href="https://www.google.com/maps/search/?api=1&query=Jambhulkar+Garden,+Wanwadi,+Pune+411040"
+
+<div class="button-group">
+
+<a class="btn"
+href="https://www.google.com/maps/search/?api=1&query=Jambhulkar+Garden+Wanwadi+Pune"
 target="_blank">
- View Location on Maps
+📍 View Location
 </a>
 
-    </div>
+<a class="btn"
+href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walima"
+target="_blank">
+📅 Add to Calendar
+</a>
 
-    <a class="btn btn-gold"
-       href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walima%20Reception%20Zubair%20%26%20Fauzia&dates=20250726T190000/20250726T230000">
-       📅 Add to Calendar
-    </a>
+<a class="btn"
+href="https://wa.me/917208852894"
+target="_blank">
+💌 RSVP
+</a>
 
-    <a class="btn btn-green"
-       href="https://wa.me/917208852894?text=RSVP%20for%20Walima%20-%20Zubair%20%26%20Fauzia">
-       📱 RSVP on WhatsApp
-    </a>
+</div>
+
+
+</div>
+
+
 
     <div class="footer">
         <div>
