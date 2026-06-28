@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walima Invitation - Zubair & Fauzia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    font-family:Inter;
+    background: linear-gradient(135deg,#f7f4ef,#e8efe8);
+    overflow-x:hidden;
+}
+
+/* Floating petals */
+.petal {
+    position:fixed;
+    top:-10px;
+    width:10px;
+    height:10px;
+    background:#d8c7a3;
+    opacity:0.6;
+    border-radius:50%;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Card */
+.card {
+    max-width:800px;
+    margin:50px auto;
+    background:#fffdf8;
+    border-radius:20px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,0.1);
+}
+
+/* Typography */
+h1 {
+    font-family:'Playfair Display';
+    font-size:40px;
+    margin:10px 0;
+    color:#1f2b1f;
+}
+
+.gold { color:#b89b5e; }
+
+.small {
+    color:#6b7b6b;
+    font-size:15px;
+}
+
+.section {
+    margin:25px 0;
+    padding:20px;
+    background:#f6f3ec;
+    border-radius:15px;
+}
+
+/* Buttons */
+.btn {
+    display:inline-block;
+    margin:8px;
+    padding:12px 18px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+}
+
+.btn-gold {
+    background:#b89b5e;
+    color:white;
+}
+
+.btn-green {
+    background:#2f3b2f;
+    color:white;
+}
+
+/* Footer */
+.footer {
+    display:flex;
+    justify-content:space-between;
+    margin-top:30px;
+    font-size:13px;
+    color:#5a6a5a;
+}
+
+/* Music button */
+#musicBtn {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#2f3b2f;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:50%;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating petals -->
+<script>
+for(let i=0;i<25;i++){
+ let p=document.createElement("div");
+ p.className="petal";
+ p.style.left=Math.random()*100+"vw";
+ p.style.animationDuration=(5+Math.random()*10)+"s";
+ document.body.appendChild(p);
+}
+</script>
+
+
+<!-- Music -->
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b7b2.mp3?filename=sweet-ambient-110622.mp3">
+</audio>
+
+<button id="musicBtn">🎵</button>
+
+<script>
+const music = document.getElementById("music");
+const btn = document.getElementById("musicBtn");
+
+btn.addEventListener("click", async () => {
+    try {
+        if (music.paused) {
+            await music.play();
+            btn.innerHTML = "🔇";
+        } else {
+            music.pause();
+            btn.innerHTML = "🎵";
+        }
+    } catch (err) {
+        console.error("Music Error:", err);
+    }
+});
+</script>
+
+
+
+<div class="card">
+
+    <div class="small">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+
+    <div class="small" style="margin-top:10px;">
+        With the blessings of Allah (SWT), we invite you to the Walima Reception
+    </div>
+
+    <h1>Zubair <span class="gold">❤️</span> Fauzia</h1>
+
+    <div class="small" style="font-style:italic;">
+        “May Allah bless this union with love, mercy, barakah, and everlasting happiness. Ameen.”
+    </div>
+
+    <div class="section">
+        <h3>Reception Details</h3>
+        📅 Sunday, 26 July<br>
+        🕖 7:00 PM onwards<br>
+        📍 Jambhulkar Garden
+    </div>
+
+    <a class="btn btn-gold"
+       href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walima%20Reception%20Zubair%20%26%20Fauzia&dates=20250726T190000/20250726T230000">
+       📅 Add to Calendar
+    </a>
+
+    <a class="btn btn-green"
+       href="https://wa.me/917208852894?text=RSVP%20for%20Walima%20-%20Zubair%20%26%20Fauzia">
+       📱 RSVP on WhatsApp
+    </a>
+
+    <div class="footer">
+        <div>
+            <b>Invited By</b><br>
+            Javed & Family
+        </div>
+
+        <div>
+            <b>RSVP</b><br>
+            Javed Akhtar<br>
+            📞 +91 7208852894<br>
+            📞 +91 8267805028
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
