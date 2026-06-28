@@ -107,6 +107,62 @@ h1 {
     border-radius:50%;
     cursor:pointer;
 }
+
+
+
+@keyframes kenburns{
+    0%{
+        transform:scale(1) translateX(0);
+    }
+    50%{
+        transform:scale(1.05) translateX(-10px);
+    }
+    100%{
+        transform:scale(1.1) translateX(10px);
+    }
+}
+
+.image-box{
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+}
+
+.hero-img{
+    width:100%;
+    display:block;
+    border-radius:20px;
+}
+
+/* Moving light effect */
+.image-box::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-150%;
+    width:60%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.45) 50%,
+        rgba(255,255,255,0) 100%
+    );
+    transform:skewX(-25deg);
+    animation:shine 4s infinite;
+    z-index:2;
+}
+
+@keyframes shine{
+    0%{
+        left:-150%;
+    }
+    100%{
+        left:150%;
+    }
+}
+
+
 </style>
 </head>
 
@@ -154,6 +210,13 @@ btn.addEventListener("click", async () => {
 
 <div class="card">
 
+<div class="image-box">
+    <img src="image.jpeg" class="hero-img" alt="Walima Invitation">
+</div>
+
+
+
+
     <div class="small">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
 
     <div class="small" style="margin-top:10px;">
@@ -167,10 +230,13 @@ btn.addEventListener("click", async () => {
     </div>
 
     <div class="section">
-        <h3>Reception Details</h3>
-        📅 Sunday, 26 July<br>
-        🕖 7:00 PM onwards<br>
-        📍 Jambhulkar Garden
+
+<a class="btn btn-green"
+href="https://www.google.com/maps/search/?api=1&query=Jambhulkar+Garden,+Wanwadi,+Pune+411040"
+target="_blank">
+ View Location on Maps
+</a>
+
     </div>
 
     <a class="btn btn-gold"
@@ -196,6 +262,8 @@ btn.addEventListener("click", async () => {
             📞 +91 8267805028
         </div>
     </div>
+    
+
 
 </div>
 
